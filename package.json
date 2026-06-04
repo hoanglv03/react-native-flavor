@@ -1,0 +1,70 @@
+{
+  "name": "react-native-flavor",
+  "version": "0.1.0",
+  "description": "Generate multiple flavors/environments for React Native (Expo CLI) — Android productFlavors + iOS schemes/xcconfig + a JS runtime layer, from a single config file.",
+  "keywords": [
+    "react-native",
+    "expo",
+    "flavor",
+    "flavors",
+    "environment",
+    "environments",
+    "productFlavors",
+    "xcconfig",
+    "scheme",
+    "build-variant",
+    "config-plugin"
+  ],
+  "license": "MIT",
+  "author": "hoanglv03 <hoanglv3.work@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hoanglv03/react-native-flavor.git"
+  },
+  "homepage": "https://github.com/hoanglv03/react-native-flavor#readme",
+  "bugs": {
+    "url": "https://github.com/hoanglv03/react-native-flavor/issues"
+  },
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "bin": {
+    "react-native-flavor": "bin/cli.js",
+    "rn-flavor": "bin/cli.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./core": "./src/core/index.js",
+    "./plugin": "./src/plugin/index.js",
+    "./app.plugin.js": "./app.plugin.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "app.plugin.js",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "jimp-compact": "^0.16.1",
+    "js-yaml": "^4.1.0",
+    "xcode": "^3.0.1"
+  },
+  "peerDependencies": {
+    "expo": "*"
+  },
+  "peerDependenciesMeta": {
+    "expo": {
+      "optional": true
+    }
+  }
+}

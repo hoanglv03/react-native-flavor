@@ -1,0 +1,65 @@
+# Example react-native-flavor config. Copy to your project root and run `npx react-native-flavor`.
+app:
+  android:
+    flavorDimensions: "env"      # default: "flavor-type"
+    buildConfigField: true       # generate BuildConfig.FLAVOR (default true)
+  ios:
+    buildConfigurations:         # base configs that get cloned per flavor
+      - Debug
+      - Release
+    # projectName: MyApp         # optional override (else auto-detected from ios/*.xcodeproj)
+
+flavors:
+  production:
+    app:
+      name: "MyApp"
+    icon: "assets/icons/production.png"   # square PNG >= 1024x1024, both platforms
+    android:
+      applicationId: "com.example.myapp"
+      versionNameSuffix: ""               # appended to versionName (e.g. "-uat")
+      iconBackground: "#1E66F5"           # adaptive-icon backdrop (default #FFFFFF)
+      manifestPlaceholders:               # reference as ${deepLinkScheme} in the manifest
+        deepLinkScheme: "myapp"
+      buildConfigFields:                  # all emitted as String; read via BuildConfig.KEY
+        API_BASE_URL: '"https://api.example.com"'
+        ENABLE_LOGS: "false"
+      resValues:                          # resValue "string", "build_env", "production"
+        string/build_env: "production"
+      firebase:                           # copied to android/app/src/production/google-services.json
+        config: "firebase/production/google-services.json"
+    ios:
+      bundleId: "com.example.myapp"
+      variables:                          # xcconfig build settings; expose via $(KEY) in Info.plist
+        DISPLAY_NAME: "MyApp"
+        API_BASE_URL: "https://api.example.com"
+      firebase:                           # selected at build time by a Run Script phase
+        config: "firebase/production/GoogleService-Info.plist"
+
+  uat:
+    app:
+      name: "MyApp (uat)"
+    icon: "assets/icons/uat.png"
+    android:
+      applicationId: "com.example.myapp.uat"
+      versionNameSuffix: "-uat"
+      iconBackground: "#0A84FF"
+      buildConfigFields:
+        API_BASE_URL: '"https://uat.example.com"'
+        ENABLE_LOGS: "true"
+      resValues:
+        string/build_env: "uat"
+      firebase:
+        config: "firebase/uat/google-services.json"
+    ios:
+      bundleId: "com.example.myapp.uat"
+      variables:
+        DISPLAY_NAME: "MyApp (uat)"
+        API_BASE_URL: "https://uat.example.com"
+      firebase:
+        config: "firebase/uat/GoogleService-Info.plist"
+
+  staging:
+    app: { name: "MyApp (staging)" }
+    # Different source images per platform:
+    android: { applicationId: "com.example.myapp.staging", icon: "assets/icons/staging.png" }
+    ios: { bundleId: "com.example.myapp.staging", icon: "assets/icons/staging.png" }
